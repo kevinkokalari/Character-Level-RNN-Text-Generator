@@ -14,23 +14,23 @@ The model has clearly learned word shapes, spacing, capitalization, quotation ma
 
 ## Features
 
-- **RNN implemented from scratch** — hidden-state recurrence, `tanh` activation, and softmax output, with no deep-learning framework in the training loop.
-- **Backpropagation through time (BPTT)** — full manual gradient derivation for `U`, `W`, `V`, `b`, and `c`.
-- **Adam optimizer** — hand-implemented with bias correction.
-- **Gradient checking** — analytical gradients are compared against PyTorch autograd via relative error, confirming correctness before training.
-- **Text synthesis** — samples characters autoregressively from the model's output distribution.
-- **Training diagnostics** — smooth (exponentially weighted) loss tracking, periodic text samples every 10,000 steps, best-model checkpointing, and a loss curve plot.
+- **RNN implemented from scratch**: hidden-state recurrence, `tanh` activation, and softmax output, with no deep-learning framework in the training loop.
+- **Backpropagation through time (BPTT)**: full manual gradient derivation for `U`, `W`, `V`, `b`, and `c`.
+- **Adam optimizer**: hand-implemented with bias correction.
+- **Gradient checking**: analytical gradients are compared against PyTorch autograd via relative error, confirming correctness before training.
+- **Text synthesis**: samples characters autoregressively from the model's output distribution.
+- **Training diagnostics**: smooth (exponentially weighted) loss tracking, periodic text samples every 10,000 steps, best-model checkpointing, and a loss curve plot.
 
 ## Bonus features (`Assignment4 Bonus.py`)
 
-- **Mini-batch training** — vectorized training over batches of sequences, with a comparison of batch size 1 vs 10 on convergence.
-- **Temperature sampling** — scale the output distribution to trade off between conservative and creative generation.
-- **Nucleus (top-p) sampling** — restrict sampling to the smallest set of characters whose cumulative probability exceeds a threshold.
-- **Gradient-computation timing** — benchmark of row-wise vs column-wise gradient formulations.
+- **Mini-batch training**: vectorized training over batches of sequences, with a comparison of batch size 1 vs 10 on convergence.
+- **Temperature sampling**: scale the output distribution to trade off between conservative and creative generation.
+- **Nucleus (top-p) sampling**: restrict sampling to the smallest set of characters whose cumulative probability exceeds a threshold.
+- **Gradient-computation timing**: benchmark of row-wise vs column-wise gradient formulations.
 
 ## Results
 
-Trained for ~100,000 update steps (sequence length 25, hidden size 100) with Adam. The smooth loss falls from about **4.35** at initialization to a best of roughly **1.53**. Generated samples become progressively more word-like over training — from random characters at step 0 to coherent pseudo-English by step 100,000.
+Trained for ~100,000 update steps (sequence length 25, hidden size 100) with Adam. The smooth loss falls from about **4.35** at initialization to a best of roughly **1.53**. Generated samples become progressively more word-like over training, from random characters at step 0 to coherent pseudo-English by step 100,000.
 
 ![Smooth loss during training](smooth_loss.png)
 
@@ -38,7 +38,7 @@ Trained for ~100,000 update steps (sequence length 25, hidden size 100) with Ada
 
 | File | Role |
 |------|------|
-| `Assignment4.py` | Main RNN — data loading, forward/backward pass, Adam, training loop, synthesis |
+| `Assignment4.py` | Main RNN: data loading, forward/backward pass, Adam, training loop, synthesis |
 | `Assignment4 Bonus.py` | Extended version: mini-batching, temperature and nucleus sampling, timing |
 | `torch_gradient_computations_column_wise.py` | PyTorch reference gradients (column-wise) for gradient checking |
 | `torch_gradient_computations_row_wise.py` | PyTorch reference gradients (row-wise) |
@@ -53,8 +53,8 @@ Trained for ~100,000 update steps (sequence length 25, hidden size 100) with Ada
 
 - Python 3
 - [NumPy](https://numpy.org/)
-- [Matplotlib](https://matplotlib.org/) — loss plots
-- [PyTorch](https://pytorch.org/) — only for gradient checking, not for training
+- [Matplotlib](https://matplotlib.org/): loss plots
+- [PyTorch](https://pytorch.org/): only for gradient checking, not for training
 
 ```bash
 pip install numpy matplotlib torch
